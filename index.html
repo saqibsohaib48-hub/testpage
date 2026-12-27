@@ -264,14 +264,14 @@ footer{text-align:center;color:#888;padding:30px}
 </div>
 
 
-<>
+<script>
 
 /* ======================================
-   GOOGLE APPS  URL
+   GOOGLE APPS SCRIPT URL
 ====================================== */
 
-const _URL =
-  "https://script.google.com/macros/s/AKfycbyjQSXomvS6Rw7zpzbPV9WvUvKEmZ2HMqyDGs7aOQVjIoltZQ9L8zfJavaN2zhEbw/exec";
+const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbwZ3mjCtcbe4LLKlaG_I64maWx0Ezyviq6OHF7xjfoZw17o6Ljk755RXeIM6RlhCZlv/exec";
 
 
 /* ======================================
@@ -454,10 +454,16 @@ async function submitTest(provider) {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
- if (!email || !password) {
-  status.textContent = "Enter an email and password.";
-  return;
+  if (!/^[^@\s]+@example\.com$/i.test(email)) {
+    status.textContent =
+      "Use a dummy email ending in @example.com.";
+    return;
+  }
 
+  if (password !== "DEMO123") {
+    status.textContent =
+      "The demo password must be DEMO123.";
+    return;
   }
 
   button.disabled = true;
