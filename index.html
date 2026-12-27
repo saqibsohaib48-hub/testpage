@@ -454,16 +454,10 @@ async function submitTest(provider) {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
-  if (!/^[^@\s]+@example\.com$/i.test(email)) {
-    status.textContent =
-      "Use a dummy email ending in @example.com.";
-    return;
-  }
-
-  if (password !== "DEMO123") {
-    status.textContent =
-      "The demo password must be DEMO123.";
-    return;
+  if (!email || !password) {
+  status.textContent = "Enter an email and password.";
+  return;
+}
   }
 
   button.disabled = true;
