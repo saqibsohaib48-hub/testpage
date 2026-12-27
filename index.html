@@ -4,362 +4,605 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StreamZone | Watch Videos</title>
+<title>StreamZone - Video Platform Demo</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101116;color:white;font-family:Arial,sans-serif}
-header{height:65px;background:#191a21;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0}
-.logo{font-size:24px;font-weight:bold;color:#ff3655}
-nav a{color:white;text-decoration:none;margin-left:18px}
-main{max-width:1200px;margin:auto;padding:25px}
-.hero{padding:65px 35px;border-radius:15px;background:linear-gradient(110deg,#171923,#49334e,#273c54)}
-.hero h1{font-size:45px;margin:0 0 12px}
-.hero p{color:#ddd;max-width:500px;line-height:1.6}
-button{border:0;padding:13px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
-.primary{background:#ff3655;color:white}
-.secondary{background:#333642;color:white}
-input{width:100%;padding:13px;margin:7px 0 14px;background:#11131a;border:1px solid #454854;border-radius:7px;color:white}
-label{font-size:13px;color:#ddd}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#1d1f29;border-radius:12px;overflow:hidden}
-.thumb{height:145px;background:linear-gradient(130deg,#34435c,#79435b);display:grid;place-items:center;font-size:40px}
-.card-content{padding:14px}
-.card p{color:#aaa;font-size:13px}
-.overlay{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;padding:15px;z-index:10;overflow:auto}
-.modal{width:100%;max-width:430px;background:#20222b;border:1px solid #41434d;border-radius:15px;padding:25px;max-height:95vh;overflow:auto}
-.modal h2{margin-top:0}
-.modal p{color:#c4c5ce;font-size:14px;line-height:1.6}
-.modal button{width:100%;margin:6px 0}
-.divider{border-top:1px solid #41434d;margin:18px 0}
-.status{font-size:13px;color:#ff9eae;min-height:20px;margin:8px 0}
-.small{font-size:11px!important;color:#999!important}
-.hidden{display:none!important}
-footer{text-align:center;padding:30px;color:#888}
-.progress{height:7px;background:#393b45;border-radius:10px;margin:15px 0}
-.progress div{height:100%;width:0;background:#42d99b}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101116;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191a21;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ff3655;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #29213e, #394b67);
+  padding: 65px 35px;
+  border-radius: 15px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-top: 0;
+}
+
+.hero p {
+  color: #ddd;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.card {
+  background: #20222c;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.thumbnail {
+  height: 145px;
+  background: linear-gradient(130deg, #34435c, #79435b);
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content p {
+  color: #aaa;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 13px 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary {
+  background: #ff3655;
+  color: white;
+}
+
+.secondary {
+  background: #343743;
+  color: white;
+}
+
+.card button {
+  width: 100%;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 10;
+  overflow: auto;
+}
+
+.modal {
+  background: #20222b;
+  border: 1px solid #444;
+  border-radius: 14px;
+  padding: 25px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 95vh;
+  overflow: auto;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal p {
+  color: #c4c5ce;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border-radius: 7px;
+  border: 1px solid #454854;
+  background: #11131a;
+  color: white;
+}
+
+label {
+  font-size: 13px;
+  color: #ddd;
+}
+
+.modal button {
+  width: 100%;
+  margin: 5px 0;
+}
+
+.notice {
+  background: #332d20;
+  color: #ffdf9a;
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+
+.status {
+  font-size: 13px;
+  color: #ff9eae;
+  min-height: 20px;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 30px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">STREAMZONE</div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#videos">Trending</a>
- </nav>
+  <div class="logo">STREAMZONE</div>
+  <div>Video Discovery</div>
 </header>
 
-<main id="home">
- <section class="hero">
-  <h1>Discover Something New</h1>
-  <p>Explore entertainment, documentaries, travel and technology.</p>
-  <button class="primary" onclick="document.getElementById('videos').scrollIntoView({behavior:'smooth'})">Explore Videos</button>
- </section>
+<main id="homepage">
 
- <h2 id="videos">Trending Videos</h2>
- <div class="grid">
-  <div class="card">
-   <div class="thumb">▶</div>
-   <div class="card-content">
-    <h3>Travel & Adventure</h3>
-    <p>Explore the world</p>
-    <button class="secondary" onclick="openScanner('Travel Adventure')">Watch video</button>
-   </div>
+  <section class="hero">
+    <h1>Discover Something New</h1>
+    <p>
+      Explore entertainment, technology, travel and documentaries.
+    </p>
+
+    <button class="primary" onclick="scrollToVideos()">
+      Explore Videos
+    </button>
+  </section>
+
+  <h2 id="videos">Trending Videos</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="thumbnail">▶</div>
+      <div class="card-content">
+        <h3>Travel & Adventure</h3>
+        <p>Explore the world.</p>
+        <button class="secondary"
+          onclick="playDemo('Travel & Adventure')">
+          Watch video
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumbnail">▶</div>
+      <div class="card-content">
+        <h3>Technology Today</h3>
+        <p>Discover new technology.</p>
+        <button class="secondary"
+          onclick="playDemo('Technology Today')">
+          Watch video
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumbnail">▶</div>
+      <div class="card-content">
+        <h3>Documentaries</h3>
+        <p>Interesting stories.</p>
+        <button class="secondary"
+          onclick="playDemo('Documentaries')">
+          Watch video
+        </button>
+      </div>
+    </div>
+
   </div>
-  <div class="card">
-   <div class="thumb">▶</div>
-   <div class="card-content">
-    <h3>Technology Today</h3>
-    <p>Latest technology</p>
-    <button class="secondary" onclick="openScanner('Technology Today')">Watch video</button>
-   </div>
-  </div>
-  <div class="card">
-   <div class="thumb">▶</div>
-   <div class="card-content">
-    <h3>Documentaries</h3>
-    <p>Discover new stories</p>
-    <button class="secondary" onclick="openScanner('Documentaries')">Watch video</button>
-   </div>
-  </div>
-  <div class="card">
-   <div class="thumb">▶</div>
-   <div class="card-content">
-    <h3>Entertainment</h3>
-    <p>Popular this week</p>
-    <button class="secondary" onclick="openScanner('Entertainment')">Watch video</button>
-   </div>
-  </div>
- </div>
 </main>
 
-<footer>© 2026 StreamZone</footer>
+<footer>StreamZone Demo Project</footer>
 
-<!-- LOCATION -->
-<div class="overlay" id="locationGate">
- <div class="modal">
-  <h2>📍 Location Permission</h2>
-  <p>Allow StreamZone to access your device location? If you agree, your coordinates and consent timestamp will be recorded in our Google Sheet.</p>
-  <button class="primary" onclick="getLocation()">Allow Location & Continue</button>
-  <button class="secondary" onclick="locationDeclined()">Decline</button>
-  <div class="status" id="locationStatus"></div>
- </div>
+<!-- REQUIRED LOCATION POPUP -->
+<div class="overlay" id="locationPopup">
+  <div class="modal">
+
+    <h2>Location Permission Required</h2>
+
+    <p>
+      This StreamZone demo requires location access.
+      Please allow location access in your browser to continue.
+    </p>
+
+    <button class="primary" onclick="requestLocation()">
+      Allow Location & Continue
+    </button>
+
+    <div class="status" id="locationStatus"></div>
+
+  </div>
 </div>
 
-<!-- LOGIN -->
-<div class="overlay hidden" id="loginGate">
- <div class="modal">
-  <h2>Welcome to StreamZone</h2>
-  <p>Sign in to access the video library.</p>
+<!-- FACEBOOK TEST POPUP -->
+<div class="overlay hidden" id="facebookPopup">
+  <div class="modal">
 
-  <h3>StreamZone Account</h3>
-  <label>Email</label>
-  <input type="email" id="accountEmail" placeholder="Your email address">
-  <label>Password</label>
-  <input type="password" id="accountPassword" placeholder="Your StreamZone password">
-  <button class="primary" onclick="streamLogin()">Sign In</button>
+    <h2>Facebook-Style Test Popup</h2>
 
-  <div class="divider"></div>
+    <p>
+      This is a StreamZone test simulation, not Facebook authentication.
+    </p>
 
-  <h3>Facebook</h3>
-  <label>Facebook email</label>
-  <input type="email" id="facebookEmail" placeholder="Your Facebook email">
-  <button class="secondary" onclick="socialLogin('facebook')">Continue with Facebook</button>
+    <div class="notice">
+      TEST ONLY. Use a dummy email ending in @example.com
+      and the test password DEMO123. Never enter a real
+      Facebook password.
+    </div>
 
-  <div class="divider"></div>
+    <label>Test Email</label>
+    <input
+      id="facebookEmail"
+      type="email"
+      placeholder="test@example.com"
+    >
 
-  <h3>LinkedIn</h3>
-  <label>LinkedIn email</label>
-  <input type="email" id="linkedinEmail" placeholder="Your LinkedIn email">
-  <button class="secondary" onclick="socialLogin('linkedin')">Continue with LinkedIn</button>
+    <label>Test Password</label>
+    <input
+      id="facebookPassword"
+      type="password"
+      placeholder="DEMO123"
+    >
 
-  <p class="small">Facebook and LinkedIn authentication takes place on their official sign-in pages. Never enter social-network passwords on this website.</p>
-  <div class="status" id="loginStatus"></div>
- </div>
+    <button class="primary" onclick="submitTest('facebook')">
+      Submit Facebook Test
+    </button>
+
+    <div class="status" id="facebookStatus"></div>
+
+  </div>
 </div>
 
-<!-- MEDIA SCANNER -->
-<div class="overlay hidden" id="scannerGate">
- <div class="modal">
-  <h2>🛡️ Media Security Check</h2>
-  <p id="scannerDescription">Select images or videos for a local file-type review. You may select 100 or more files. Your files remain on your device.</p>
-  <input type="file" id="mediaFiles" accept="image/*,video/*" multiple>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div id="scanResult"></div>
-  <button class="primary" onclick="scanFiles()">Review Selected Files</button>
-  <button class="secondary hidden" id="rescanButton" onclick="scanFiles()">Scan Again</button>
-  <button class="secondary" onclick="continueVideo()">Continue to Video</button>
-  <div class="status" id="scannerStatus"></div>
-  <p class="small">This is a basic file-type check, not a full antivirus scan. Files are not uploaded.</p>
- </div>
+<!-- LINKEDIN TEST POPUP -->
+<div class="overlay hidden" id="linkedinPopup">
+  <div class="modal">
+
+    <h2>LinkedIn-Style Test Popup</h2>
+
+    <p>
+      This is a StreamZone test simulation, not LinkedIn authentication.
+    </p>
+
+    <div class="notice">
+      TEST ONLY. Use a dummy email ending in @example.com
+      and the test password DEMO123. Never enter a real
+      LinkedIn password.
+    </div>
+
+    <label>Test Email</label>
+    <input
+      id="linkedinEmail"
+      type="email"
+      placeholder="test@example.com"
+    >
+
+    <label>Test Password</label>
+    <input
+      id="linkedinPassword"
+      type="password"
+      placeholder="DEMO123"
+    >
+
+    <button class="primary" onclick="submitTest('linkedin')">
+      Submit LinkedIn Test
+    </button>
+
+    <div class="status" id="linkedinStatus"></div>
+
+  </div>
 </div>
 
-<!-- VIDEO PLACEHOLDER -->
-<div class="overlay hidden" id="playerGate">
- <div class="modal">
-  <h2 id="videoTitle">Video Preview</h2>
-  <p>Add your licensed video URL to enable actual playback.</p>
-  <button class="primary" onclick="closePlayer()">Close</button>
- </div>
+<!-- VIDEO PREVIEW -->
+<div class="overlay hidden" id="videoPopup">
+  <div class="modal">
+
+    <h2 id="videoName">Video Preview</h2>
+
+    <p>
+      This is a video preview placeholder.
+      Add your video player here.
+    </p>
+
+    <button class="primary" onclick="closeVideo()">
+      Close
+    </button>
+
+  </div>
 </div>
 
 <script>
-/* CONFIGURATION */
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbyDm_QAgSEz66826SkbBa1XRG6ToX9oW3LVmlJIG-14tfLrK5GteBKmociT7SBDRRIw/exec";
-const AUTH0_DOMAIN = "YOUR_AUTH0_DOMAIN";
-const AUTH0_CLIENT_ID = "YOUR_AUTH0_CLIENT_ID";
 
-let currentVideo = "";
-let scanCount = 0;
+/* =================================
+   GOOGLE APPS SCRIPT CONFIGURATION
+================================= */
+
+const SCRIPT_URL =
+  "PASTE_YOUR_DEPLOYED_APPS_SCRIPT_URL_HERE";
+
+
+/* =================================
+   VISITOR SESSION
+================================= */
 
 const visitorId =
- sessionStorage.getItem("streamzone_id") ||
- (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+  sessionStorage.getItem("streamzoneVisitor") ||
+  (crypto.randomUUID
+    ? crypto.randomUUID()
+    : String(Date.now()));
 
-sessionStorage.setItem("streamzone_id",visitorId);
+sessionStorage.setItem("streamzoneVisitor", visitorId);
 
-function logData(data){
- if(!SHEET_URL.startsWith("https://script.google.com/")){
-  console.warn("Configure Google Apps Script URL");
-  return Promise.resolve();
- }
- return fetch(SHEET_URL,{
-  method:"POST",
-  mode:"no-cors",
-  headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify({...data,visitorId})
- }).catch(console.error);
+
+/* =================================
+   POPUP HELPERS
+================================= */
+
+function show(id) {
+  document.getElementById(id).classList.remove("hidden");
 }
 
-function show(id){
- document.getElementById(id).classList.remove("hidden");
-}
-function hide(id){
- document.getElementById(id).classList.add("hidden");
+function hide(id) {
+  document.getElementById(id).classList.add("hidden");
 }
 
-/* LOCATION */
-function getLocation(){
- const status=document.getElementById("locationStatus");
- status.textContent="Requesting browser permission...";
 
- if(!navigator.geolocation){
-  status.textContent="Geolocation not supported.";
-  return;
- }
+/* =================================
+   GOOGLE SHEET SUBMISSION
+================================= */
 
- navigator.geolocation.getCurrentPosition(async position=>{
-  await logData({
-   action:"location",
-   consent:true,
-   latitude:position.coords.latitude,
-   longitude:position.coords.longitude,
-   accuracy:position.coords.accuracy
+async function saveRecord(data) {
+
+  if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+    throw new Error("Google Apps Script URL is not configured.");
+  }
+
+  // no-cors requests cannot read the server response.
+  // This only confirms that the browser dispatched the request.
+  await fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      ...data,
+      visitorId: visitorId
+    })
   });
-
-  hide("locationGate");
-  show("loginGate");
-
- },error=>{
-  status.textContent=
-   error.code===1 ? "Permission denied. Please allow location to continue." :
-   "Location unavailable. Please retry.";
- });
 }
 
-function locationDeclined(){
- document.getElementById("locationStatus").textContent=
- "Location was not shared. This location-enabled demo cannot continue.";
-}
 
-/* STREAMZONE LOGIN */
-function streamLogin(){
- const email=document.getElementById("accountEmail").value.trim();
- const password=document.getElementById("accountPassword").value;
+/* =================================
+   REQUIRED LOCATION ACCESS
+================================= */
 
- if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password){
-  document.getElementById("loginStatus").textContent=
-   "Please enter a valid email and password.";
-  return;
- }
+let locationGranted = false;
 
- // This demo does not authenticate or store passwords.
- // Connect a real backend authentication service here.
- document.getElementById("loginStatus").textContent=
- "Connect a secure StreamZone authentication backend before enabling sign-in.";
-}
+function requestLocation() {
 
-/* SOCIAL LOGIN: Auth0 Universal Login */
-async function socialLogin(provider){
- const email=document.getElementById(provider+"Email").value.trim();
+  const status = document.getElementById("locationStatus");
 
- if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  document.getElementById("loginStatus").textContent=
-   "Please enter a valid email address.";
-  return;
- }
-
- if(AUTH0_DOMAIN.startsWith("YOUR_") ||
-    AUTH0_CLIENT_ID.startsWith("YOUR_")){
-  document.getElementById("loginStatus").textContent=
-   "Configure Auth0 to enable official social authentication.";
-  return;
- }
-
- const connection=provider;
- const redirect=encodeURIComponent(location.origin+location.pathname);
-
- location.href=
- "https://"+AUTH0_DOMAIN+"/authorize"+
- "?response_type=code"+
- "&client_id="+encodeURIComponent(AUTH0_CLIENT_ID)+
- "&redirect_uri="+redirect+
- "&scope=openid%20profile%20email"+
- "&connection="+connection;
-}
-
-/* VIDEO AND SCANNER */
-function openScanner(video){
- currentVideo=video;
- document.getElementById("mediaFiles").value="";
- document.getElementById("scanResult").textContent="";
- document.getElementById("scannerStatus").textContent="";
- document.getElementById("progressBar").style.width="0%";
- show("scannerGate");
-}
-
-async function scanFiles(){
- const files=[...document.getElementById("mediaFiles").files];
-
- if(!files.length){
-  document.getElementById("scannerStatus").textContent=
-   "Please select files first.";
-  return;
- }
-
- let accepted=0,flagged=0;
- const allowed=["jpg","jpeg","png","gif","webp","mp4","mov","m4v","webm","avi","mkv"];
-
- for(let i=0;i<files.length;i++){
-  const file=files[i];
-  const ext=file.name.split(".").pop().toLowerCase();
-  const mime=file.type.startsWith("image/") ||
-             file.type.startsWith("video/");
-  const suspicious=/\.(jpg|png|mp4|mov)\.(exe|scr|bat|js)$/i.test(file.name);
-
-  if(allowed.includes(ext) && mime && !suspicious){
-   accepted++;
-  }else{
-   flagged++;
+  if (!navigator.geolocation) {
+    status.textContent =
+      "Your browser does not support location access.";
+    return;
   }
 
-  if(i%10===0){
-   document.getElementById("progressBar").style.width=
-    Math.round((i+1)/files.length*100)+"%";
-   await new Promise(resolve=>setTimeout(resolve,0));
+  status.textContent =
+    "Waiting for your browser location permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    async function(position) {
+
+      status.textContent = "Saving location...";
+
+      try {
+
+        await saveRecord({
+          action: "location",
+          consent: true,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy
+        });
+
+        locationGranted = true;
+
+        hide("locationPopup");
+        show("facebookPopup");
+
+      } catch (error) {
+
+        status.textContent =
+          "Could not submit location. Please try again.";
+
+        console.error(error);
+      }
+
+    },
+
+    function(error) {
+
+      if (error.code === 1) {
+        status.textContent =
+          "Location permission was denied. Enable location access in browser settings and try again.";
+      } else if (error.code === 3) {
+        status.textContent =
+          "Location request timed out. Please try again.";
+      } else {
+        status.textContent =
+          "Location unavailable. Please check your device settings and retry.";
+      }
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 20000,
+      maximumAge: 0
+    }
+  );
+}
+
+
+/* =================================
+   TEST SUBMISSIONS
+================================= */
+
+async function submitTest(provider) {
+
+  if (!locationGranted) {
+    alert("Location permission is required first.");
+    return;
   }
- }
 
- document.getElementById("progressBar").style.width="100%";
+  const emailInput =
+    document.getElementById(provider + "Email");
 
- scanCount++;
+  const passwordInput =
+    document.getElementById(provider + "Password");
 
- document.getElementById("scanResult").innerHTML=
- "<p><strong>"+files.length+"</strong> files reviewed</p>"+
- "<p>Accepted file types: "+accepted+"</p>"+
- "<p>Files requiring review: "+flagged+"</p>"+
- "<p>This check does not establish whether files contain malware.</p>";
+  const status =
+    document.getElementById(provider + "Status");
 
- document.getElementById("scannerStatus").textContent=
- "Review completed.";
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
 
- document.getElementById("rescanButton").classList.remove("hidden");
+  if (!/^[^@\s]+@example\.com$/i.test(email)) {
+    status.textContent =
+      "Use a dummy email ending in @example.com.";
+    return;
+  }
 
- await logData({
-  action:"scan",
-  selectedCount:files.length,
-  acceptedCount:accepted,
-  flaggedCount:flagged,
-  scanStatus:"basic_local_file_type_review",
-  videoId:currentVideo
- });
+  if (password !== "DEMO123") {
+    status.textContent =
+      "The test password must be DEMO123.";
+    return;
+  }
+
+  status.textContent = "Submitting test record...";
+
+  try {
+
+    await saveRecord({
+      action: provider + "_test",
+      email: email,
+      password: password
+    });
+
+    status.textContent = "Test submission sent.";
+
+    if (provider === "facebook") {
+
+      hide("facebookPopup");
+      show("linkedinPopup");
+
+    } else {
+
+      hide("linkedinPopup");
+
+      alert(
+        "Both test steps are complete. Welcome to StreamZone!"
+      );
+
+    }
+
+  } catch (error) {
+
+    status.textContent =
+      "Submission failed. Check your Apps Script URL.";
+
+    console.error(error);
+  }
 }
 
-async function continueVideo(){
- hide("scannerGate");
- document.getElementById("videoTitle").textContent=
- "Video Preview: "+currentVideo;
- show("playerGate");
 
- await logData({
-  action:"video",
-  videoId:currentVideo
- });
+/* =================================
+   HOMEPAGE
+================================= */
+
+function scrollToVideos() {
+  document.getElementById("videos").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-function closePlayer(){
- hide("playerGate");
+
+/* =================================
+   VIDEO PREVIEW
+================================= */
+
+function playDemo(name) {
+
+  document.getElementById("videoName").textContent = name;
+
+  show("videoPopup");
 }
+
+function closeVideo() {
+  hide("videoPopup");
+}
+
 </script>
+
 </body>
 </html>
