@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StreamZone</title>
 
-<style>test
+<style>
 *{box-sizing:border-box}
 body{
   margin:0;background:#101116;color:white;
@@ -181,14 +181,14 @@ footer{text-align:center;color:#888;padding:30px}
     <input
       id="facebookEmail"
       type="email"
-      
+      placeholder="test@example.com"
       autocomplete="off">
 
     <label>Test Password</label>
     <input
       id="facebookPassword"
       type="password"
-      
+      placeholder="DEMO123"
       autocomplete="new-password">
 
     <button
@@ -222,14 +222,14 @@ footer{text-align:center;color:#888;padding:30px}
     <input
       id="linkedinEmail"
       type="email"
-      
+      placeholder="test@example.com"
       autocomplete="off">
 
     <label>Test Password</label>
     <input
       id="linkedinPassword"
       type="password"
-      
+      placeholder="DEMO123"
       autocomplete="new-password">
 
     <button
@@ -271,7 +271,7 @@ footer{text-align:center;color:#888;padding:30px}
 ====================================== */
 
 const SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbwbvkMBosS0w7iZsMMaRStmwbXRTvhFHZ_hUKvNZEAt89Ytm8YwmDlbp4_AEUa2TXoL/exec";
+  "PASTE_YOUR_DEPLOYED_APPS_SCRIPT_URL_HERE";
 
 
 /* ======================================
@@ -454,10 +454,10 @@ async function submitTest(provider) {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
-  if (!email || !password) {
+ if (!email || !password) {
   status.textContent = "Enter an email and password.";
   return;
-}
+
   }
 
   button.disabled = true;
