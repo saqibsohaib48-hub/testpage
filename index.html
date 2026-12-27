@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamZone - Watch Videos</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101114;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:65px;background:#18191e;
+ display:flex;align-items:center;
+ justify-content:space-between;padding:0 5%;
+}
+.logo{font-size:25px;font-weight:bold;color:#ff3448}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{
+ min-height:370px;padding:80px 7%;
+ background:linear-gradient(90deg,#111 15%,#252536 65%,#383044);
+}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero p{color:#ccc;max-width:500px;line-height:1.6}
+.watch{
+ background:#ff3448;color:white;border:0;
+ padding:13px 25px;border-radius:5px;
+ font-size:15px;cursor:pointer;
+}
+section{padding:25px 5%}
+.videos{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:20px;
+}
+.video{
+ background:#1b1c22;border-radius:9px;overflow:hidden;
+}
+.thumb{
+ height:145px;display:flex;align-items:center;
+ justify-content:center;font-size:35px;
+ background:linear-gradient(135deg,#353a55,#8c344d);
+}
+.video h3{padding:0 12px;font-size:16px}
+.video p{padding:0 12px;color:#999;font-size:13px}
+footer{padding:30px;text-align:center;color:#888}
+
+/* Location permission notice */
+.overlay{
+ position:fixed;inset:0;background:#000c;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;z-index:10;
+}
+.modal{
+ background:#202127;padding:30px;
+ max-width:420px;width:100%;
+ border-radius:14px;text-align:center;
+ box-shadow:0 15px 50px #0008;
+}
+.modal h2{margin-top:0}
+.modal p{color:#ccc;line-height:1.6;font-size:14px}
+.modal button{width:100%;margin-top:12px}
+.skip{
+ background:transparent;color:#bbb;border:0;
+ padding:12px;cursor:pointer;
+}
+.status{font-size:13px;margin-top:15px;color:#aaa}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">STREAMZONE</div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#trending">Trending</a>
+  <a href="#categories">Categories</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <h1>Discover Something New</h1>
+ <p>
+  Explore trending videos, entertainment, documentaries
+  and exclusive content. Your next favourite video is waiting.
+ </p>
+ <button class="watch" onclick="scrollToVideos()">
+  Explore Videos
+ </button>
+</div>
+
+<section id="trending">
+ <h2>Trending Videos</h2>
+ <div class="videos">
+  <div class="video">
+   <div class="thumb">▶</div>
+   <h3>Featured Entertainment</h3>
+   <p>Popular this week</p>
+  </div>
+  <div class="video">
+   <div class="thumb">▶</div>
+   <h3>Travel & Adventure</h3>
+   <p>Explore the world</p>
+  </div>
+  <div class="video">
+   <div class="thumb">▶</div>
+   <h3>Technology Today</h3>
+   <p>Latest technology</p>
+  </div>
+  <div class="video">
+   <div class="thumb">▶</div>
+   <h3>Documentaries</h3>
+   <p>Discover new stories</p>
+  </div>
+ </div>
+</section>
+
+<section id="categories">
+ <h2>Explore Categories</h2>
+ <p>Entertainment · Movies · Travel · Technology · Lifestyle</p>
+</section>
+
+<footer>© 2026 StreamZone</footer>
+
+<!-- Explicit location consent -->
+<div class="overlay" id="locationOverlay">
+ <div class="modal">
+  <h2>Share Your Location?</h2>
+
+  <p>
+   If you choose to continue, this website will request
+   your device's location and send your GPS coordinates,
+   location accuracy and timestamp to our Google Sheet.
+   Your location will only be collected after your
+   permission. You can decline and continue browsing.
+  </p>
+
+  <button class="watch" id="shareBtn"
+   onclick="shareLocation()">
+   Share My Location
+  </button>
+
+  <button class="skip" onclick="declineLocation()">
+   No Thanks — Continue Browsing
+  </button>
+
+  <div class="status" id="status"></div>
+ </div>
+</div>
+
+<script>
+const SCRIPT_URL =
+ "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+function scrollToVideos(){
+ document.getElementById("trending")
+ .scrollIntoView({behavior:"smooth"});
+}
+
+function declineLocation(){
+ document.getElementById("locationOverlay")
+ .classList.add("hidden");
+}
+
+function shareLocation(){
+ const status=document.getElementById("status");
+ const btn=document.getElementById("shareBtn");
+
+ if(!navigator.geolocation){
+  status.textContent="Location is not supported by this browser.";
+  return;
+ }
+
+ if(!SCRIPT_URL.startsWith("https://script.google.com/")){
+  status.textContent="Location service is not configured yet.";
+  return;
+ }
+
+ btn.disabled=true;
+ status.textContent="Requesting your location...";
+
+ navigator.geolocation.getCurrentPosition(
+  async function(position){
+
+   status.textContent="Saving your location...";
+
+   const payload={
+    latitude:position.coords.latitude,
+    longitude:position.coords.longitude,
+    accuracy:position.coords.accuracy,
+    consent:true,
+    pageUrl:window.location.href
+   };
+
+   try{
+    await fetch(SCRIPT_URL,{
+     method:"POST",
+     mode:"no-cors",
+     headers:{
+      "Content-Type":"text/plain;charset=utf-8"
+     },
+     body:JSON.stringify(payload)
+    });
+
+    status.textContent=
+     "Location submission sent. Thank you.";
+
+    setTimeout(declineLocation,1800);
+
+   }catch(error){
+    status.textContent=
+     "Unable to submit location. Please try again.";
+    btn.disabled=false;
+   }
+  },
+
+  function(error){
+   const messages={
+    1:"Location permission denied. You can continue browsing.",
+    2:"Your location is unavailable. Please try again.",
+    3:"Location request timed out. Please try again."
+   };
+
+   status.textContent=
+    messages[error.code] || "Unable to get your location.";
+
+   btn.disabled=false;
+  },
+  {
+   enableHighAccuracy:true,
+   timeout:20000,
+   maximumAge:0
+  }
+ );
+}
+</script>
+
+</body>
+</html>
