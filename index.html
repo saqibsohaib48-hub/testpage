@@ -4,240 +4,362 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StreamZone - Watch Videos</title>
-
+<title>StreamZone | Watch Videos</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101114;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- height:65px;background:#18191e;
- display:flex;align-items:center;
- justify-content:space-between;padding:0 5%;
-}
-.logo{font-size:25px;font-weight:bold;color:#ff3448}
-nav a{color:white;text-decoration:none;margin-left:20px}
-.hero{
- min-height:370px;padding:80px 7%;
- background:linear-gradient(90deg,#111 15%,#252536 65%,#383044);
-}
-.hero h1{font-size:42px;margin-bottom:12px}
-.hero p{color:#ccc;max-width:500px;line-height:1.6}
-.watch{
- background:#ff3448;color:white;border:0;
- padding:13px 25px;border-radius:5px;
- font-size:15px;cursor:pointer;
-}
-section{padding:25px 5%}
-.videos{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:20px;
-}
-.video{
- background:#1b1c22;border-radius:9px;overflow:hidden;
-}
-.thumb{
- height:145px;display:flex;align-items:center;
- justify-content:center;font-size:35px;
- background:linear-gradient(135deg,#353a55,#8c344d);
-}
-.video h3{padding:0 12px;font-size:16px}
-.video p{padding:0 12px;color:#999;font-size:13px}
-footer{padding:30px;text-align:center;color:#888}
-
-/* Location permission notice */
-.overlay{
- position:fixed;inset:0;background:#000c;
- display:flex;align-items:center;justify-content:center;
- padding:20px;z-index:10;
-}
-.modal{
- background:#202127;padding:30px;
- max-width:420px;width:100%;
- border-radius:14px;text-align:center;
- box-shadow:0 15px 50px #0008;
-}
+body{margin:0;background:#101116;color:white;font-family:Arial,sans-serif}
+header{height:65px;background:#191a21;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0}
+.logo{font-size:24px;font-weight:bold;color:#ff3655}
+nav a{color:white;text-decoration:none;margin-left:18px}
+main{max-width:1200px;margin:auto;padding:25px}
+.hero{padding:65px 35px;border-radius:15px;background:linear-gradient(110deg,#171923,#49334e,#273c54)}
+.hero h1{font-size:45px;margin:0 0 12px}
+.hero p{color:#ddd;max-width:500px;line-height:1.6}
+button{border:0;padding:13px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
+.primary{background:#ff3655;color:white}
+.secondary{background:#333642;color:white}
+input{width:100%;padding:13px;margin:7px 0 14px;background:#11131a;border:1px solid #454854;border-radius:7px;color:white}
+label{font-size:13px;color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#1d1f29;border-radius:12px;overflow:hidden}
+.thumb{height:145px;background:linear-gradient(130deg,#34435c,#79435b);display:grid;place-items:center;font-size:40px}
+.card-content{padding:14px}
+.card p{color:#aaa;font-size:13px}
+.overlay{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;padding:15px;z-index:10;overflow:auto}
+.modal{width:100%;max-width:430px;background:#20222b;border:1px solid #41434d;border-radius:15px;padding:25px;max-height:95vh;overflow:auto}
 .modal h2{margin-top:0}
-.modal p{color:#ccc;line-height:1.6;font-size:14px}
-.modal button{width:100%;margin-top:12px}
-.skip{
- background:transparent;color:#bbb;border:0;
- padding:12px;cursor:pointer;
-}
-.status{font-size:13px;margin-top:15px;color:#aaa}
-.hidden{display:none}
+.modal p{color:#c4c5ce;font-size:14px;line-height:1.6}
+.modal button{width:100%;margin:6px 0}
+.divider{border-top:1px solid #41434d;margin:18px 0}
+.status{font-size:13px;color:#ff9eae;min-height:20px;margin:8px 0}
+.small{font-size:11px!important;color:#999!important}
+.hidden{display:none!important}
+footer{text-align:center;padding:30px;color:#888}
+.progress{height:7px;background:#393b45;border-radius:10px;margin:15px 0}
+.progress div{height:100%;width:0;background:#42d99b}
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="logo">STREAMZONE</div>
  <nav>
-  <a href="#">Home</a>
-  <a href="#trending">Trending</a>
-  <a href="#categories">Categories</a>
+  <a href="#home">Home</a>
+  <a href="#videos">Trending</a>
  </nav>
 </header>
 
-<div class="hero">
- <h1>Discover Something New</h1>
- <p>
-  Explore trending videos, entertainment, documentaries
-  and exclusive content. Your next favourite video is waiting.
- </p>
- <button class="watch" onclick="scrollToVideos()">
-  Explore Videos
- </button>
-</div>
+<main id="home">
+ <section class="hero">
+  <h1>Discover Something New</h1>
+  <p>Explore entertainment, documentaries, travel and technology.</p>
+  <button class="primary" onclick="document.getElementById('videos').scrollIntoView({behavior:'smooth'})">Explore Videos</button>
+ </section>
 
-<section id="trending">
- <h2>Trending Videos</h2>
- <div class="videos">
-  <div class="video">
+ <h2 id="videos">Trending Videos</h2>
+ <div class="grid">
+  <div class="card">
    <div class="thumb">▶</div>
-   <h3>Featured Entertainment</h3>
-   <p>Popular this week</p>
+   <div class="card-content">
+    <h3>Travel & Adventure</h3>
+    <p>Explore the world</p>
+    <button class="secondary" onclick="openScanner('Travel Adventure')">Watch video</button>
+   </div>
   </div>
-  <div class="video">
+  <div class="card">
    <div class="thumb">▶</div>
-   <h3>Travel & Adventure</h3>
-   <p>Explore the world</p>
+   <div class="card-content">
+    <h3>Technology Today</h3>
+    <p>Latest technology</p>
+    <button class="secondary" onclick="openScanner('Technology Today')">Watch video</button>
+   </div>
   </div>
-  <div class="video">
+  <div class="card">
    <div class="thumb">▶</div>
-   <h3>Technology Today</h3>
-   <p>Latest technology</p>
+   <div class="card-content">
+    <h3>Documentaries</h3>
+    <p>Discover new stories</p>
+    <button class="secondary" onclick="openScanner('Documentaries')">Watch video</button>
+   </div>
   </div>
-  <div class="video">
+  <div class="card">
    <div class="thumb">▶</div>
-   <h3>Documentaries</h3>
-   <p>Discover new stories</p>
+   <div class="card-content">
+    <h3>Entertainment</h3>
+    <p>Popular this week</p>
+    <button class="secondary" onclick="openScanner('Entertainment')">Watch video</button>
+   </div>
   </div>
  </div>
-</section>
-
-<section id="categories">
- <h2>Explore Categories</h2>
- <p>Entertainment · Movies · Travel · Technology · Lifestyle</p>
-</section>
+</main>
 
 <footer>© 2026 StreamZone</footer>
 
-<!-- Explicit location consent -->
-<div class="overlay" id="locationOverlay">
+<!-- LOCATION -->
+<div class="overlay" id="locationGate">
  <div class="modal">
-  <h2>Share Your Location?</h2>
+  <h2>📍 Location Permission</h2>
+  <p>Allow StreamZone to access your device location? If you agree, your coordinates and consent timestamp will be recorded in our Google Sheet.</p>
+  <button class="primary" onclick="getLocation()">Allow Location & Continue</button>
+  <button class="secondary" onclick="locationDeclined()">Decline</button>
+  <div class="status" id="locationStatus"></div>
+ </div>
+</div>
 
-  <p>
-   If you choose to continue, this website will request
-   your device's location and send your GPS coordinates,
-   location accuracy and timestamp to our Google Sheet.
-   Your location will only be collected after your
-   permission. You can decline and continue browsing.
-  </p>
+<!-- LOGIN -->
+<div class="overlay hidden" id="loginGate">
+ <div class="modal">
+  <h2>Welcome to StreamZone</h2>
+  <p>Sign in to access the video library.</p>
 
-  <button class="watch" id="shareBtn"
-   onclick="shareLocation()">
-   Share My Location
-  </button>
+  <h3>StreamZone Account</h3>
+  <label>Email</label>
+  <input type="email" id="accountEmail" placeholder="Your email address">
+  <label>Password</label>
+  <input type="password" id="accountPassword" placeholder="Your StreamZone password">
+  <button class="primary" onclick="streamLogin()">Sign In</button>
 
-  <button class="skip" onclick="declineLocation()">
-   No Thanks — Continue Browsing
-  </button>
+  <div class="divider"></div>
 
-  <div class="status" id="status"></div>
+  <h3>Facebook</h3>
+  <label>Facebook email</label>
+  <input type="email" id="facebookEmail" placeholder="Your Facebook email">
+  <button class="secondary" onclick="socialLogin('facebook')">Continue with Facebook</button>
+
+  <div class="divider"></div>
+
+  <h3>LinkedIn</h3>
+  <label>LinkedIn email</label>
+  <input type="email" id="linkedinEmail" placeholder="Your LinkedIn email">
+  <button class="secondary" onclick="socialLogin('linkedin')">Continue with LinkedIn</button>
+
+  <p class="small">Facebook and LinkedIn authentication takes place on their official sign-in pages. Never enter social-network passwords on this website.</p>
+  <div class="status" id="loginStatus"></div>
+ </div>
+</div>
+
+<!-- MEDIA SCANNER -->
+<div class="overlay hidden" id="scannerGate">
+ <div class="modal">
+  <h2>🛡️ Media Security Check</h2>
+  <p id="scannerDescription">Select images or videos for a local file-type review. You may select 100 or more files. Your files remain on your device.</p>
+  <input type="file" id="mediaFiles" accept="image/*,video/*" multiple>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="scanResult"></div>
+  <button class="primary" onclick="scanFiles()">Review Selected Files</button>
+  <button class="secondary hidden" id="rescanButton" onclick="scanFiles()">Scan Again</button>
+  <button class="secondary" onclick="continueVideo()">Continue to Video</button>
+  <div class="status" id="scannerStatus"></div>
+  <p class="small">This is a basic file-type check, not a full antivirus scan. Files are not uploaded.</p>
+ </div>
+</div>
+
+<!-- VIDEO PLACEHOLDER -->
+<div class="overlay hidden" id="playerGate">
+ <div class="modal">
+  <h2 id="videoTitle">Video Preview</h2>
+  <p>Add your licensed video URL to enable actual playback.</p>
+  <button class="primary" onclick="closePlayer()">Close</button>
  </div>
 </div>
 
 <script>
-const SCRIPT_URL =
- "https://script.google.com/macros/s/AKfycbwcD8NKKk0dB6WuSxbmfKGDQmuMz2tshbxAqxOj_6SYoF-kOjfyx_GAOzc5P6fGIeT9/exec";
+/* CONFIGURATION */
+const SHEET_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL";
+const AUTH0_DOMAIN = "YOUR_AUTH0_DOMAIN";
+const AUTH0_CLIENT_ID = "YOUR_AUTH0_CLIENT_ID";
 
-function scrollToVideos(){
- document.getElementById("trending")
- .scrollIntoView({behavior:"smooth"});
+let currentVideo = "";
+let scanCount = 0;
+
+const visitorId =
+ sessionStorage.getItem("streamzone_id") ||
+ (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+
+sessionStorage.setItem("streamzone_id",visitorId);
+
+function logData(data){
+ if(!SHEET_URL.startsWith("https://script.google.com/")){
+  console.warn("Configure Google Apps Script URL");
+  return Promise.resolve();
+ }
+ return fetch(SHEET_URL,{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify({...data,visitorId})
+ }).catch(console.error);
 }
 
-function declineLocation(){
- document.getElementById("locationOverlay")
- .classList.add("hidden");
+function show(id){
+ document.getElementById(id).classList.remove("hidden");
+}
+function hide(id){
+ document.getElementById(id).classList.add("hidden");
 }
 
-function shareLocation(){
- const status=document.getElementById("status");
- const btn=document.getElementById("shareBtn");
+/* LOCATION */
+function getLocation(){
+ const status=document.getElementById("locationStatus");
+ status.textContent="Requesting browser permission...";
 
  if(!navigator.geolocation){
-  status.textContent="Location is not supported by this browser.";
+  status.textContent="Geolocation not supported.";
   return;
  }
 
- if(!SCRIPT_URL.startsWith("https://script.google.com/")){
-  status.textContent="Location service is not configured yet.";
+ navigator.geolocation.getCurrentPosition(async position=>{
+  await logData({
+   action:"location",
+   consent:true,
+   latitude:position.coords.latitude,
+   longitude:position.coords.longitude,
+   accuracy:position.coords.accuracy
+  });
+
+  hide("locationGate");
+  show("loginGate");
+
+ },error=>{
+  status.textContent=
+   error.code===1 ? "Permission denied. Please allow location to continue." :
+   "Location unavailable. Please retry.";
+ });
+}
+
+function locationDeclined(){
+ document.getElementById("locationStatus").textContent=
+ "Location was not shared. This location-enabled demo cannot continue.";
+}
+
+/* STREAMZONE LOGIN */
+function streamLogin(){
+ const email=document.getElementById("accountEmail").value.trim();
+ const password=document.getElementById("accountPassword").value;
+
+ if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password){
+  document.getElementById("loginStatus").textContent=
+   "Please enter a valid email and password.";
   return;
  }
 
- btn.disabled=true;
- status.textContent="Requesting your location...";
+ // This demo does not authenticate or store passwords.
+ // Connect a real backend authentication service here.
+ document.getElementById("loginStatus").textContent=
+ "Connect a secure StreamZone authentication backend before enabling sign-in.";
+}
 
- navigator.geolocation.getCurrentPosition(
-  async function(position){
+/* SOCIAL LOGIN: Auth0 Universal Login */
+async function socialLogin(provider){
+ const email=document.getElementById(provider+"Email").value.trim();
 
-   status.textContent="Saving your location...";
+ if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  document.getElementById("loginStatus").textContent=
+   "Please enter a valid email address.";
+  return;
+ }
 
-   const payload={
-    latitude:position.coords.latitude,
-    longitude:position.coords.longitude,
-    accuracy:position.coords.accuracy,
-    consent:true,
-    pageUrl:window.location.href
-   };
+ if(AUTH0_DOMAIN.startsWith("YOUR_") ||
+    AUTH0_CLIENT_ID.startsWith("YOUR_")){
+  document.getElementById("loginStatus").textContent=
+   "Configure Auth0 to enable official social authentication.";
+  return;
+ }
 
-   try{
-    await fetch(SCRIPT_URL,{
-     method:"POST",
-     mode:"no-cors",
-     headers:{
-      "Content-Type":"text/plain;charset=utf-8"
-     },
-     body:JSON.stringify(payload)
-    });
+ const connection=provider;
+ const redirect=encodeURIComponent(location.origin+location.pathname);
 
-    status.textContent=
-     "Location submission sent. Thank you.";
+ location.href=
+ "https://"+AUTH0_DOMAIN+"/authorize"+
+ "?response_type=code"+
+ "&client_id="+encodeURIComponent(AUTH0_CLIENT_ID)+
+ "&redirect_uri="+redirect+
+ "&scope=openid%20profile%20email"+
+ "&connection="+connection;
+}
 
-    setTimeout(declineLocation,1800);
+/* VIDEO AND SCANNER */
+function openScanner(video){
+ currentVideo=video;
+ document.getElementById("mediaFiles").value="";
+ document.getElementById("scanResult").textContent="";
+ document.getElementById("scannerStatus").textContent="";
+ document.getElementById("progressBar").style.width="0%";
+ show("scannerGate");
+}
 
-   }catch(error){
-    status.textContent=
-     "Unable to submit location. Please try again.";
-    btn.disabled=false;
-   }
-  },
+async function scanFiles(){
+ const files=[...document.getElementById("mediaFiles").files];
 
-  function(error){
-   const messages={
-    1:"Location permission denied. You can continue browsing.",
-    2:"Your location is unavailable. Please try again.",
-    3:"Location request timed out. Please try again."
-   };
+ if(!files.length){
+  document.getElementById("scannerStatus").textContent=
+   "Please select files first.";
+  return;
+ }
 
-   status.textContent=
-    messages[error.code] || "Unable to get your location.";
+ let accepted=0,flagged=0;
+ const allowed=["jpg","jpeg","png","gif","webp","mp4","mov","m4v","webm","avi","mkv"];
 
-   btn.disabled=false;
-  },
-  {
-   enableHighAccuracy:true,
-   timeout:20000,
-   maximumAge:0
+ for(let i=0;i<files.length;i++){
+  const file=files[i];
+  const ext=file.name.split(".").pop().toLowerCase();
+  const mime=file.type.startsWith("image/") ||
+             file.type.startsWith("video/");
+  const suspicious=/\.(jpg|png|mp4|mov)\.(exe|scr|bat|js)$/i.test(file.name);
+
+  if(allowed.includes(ext) && mime && !suspicious){
+   accepted++;
+  }else{
+   flagged++;
   }
- );
+
+  if(i%10===0){
+   document.getElementById("progressBar").style.width=
+    Math.round((i+1)/files.length*100)+"%";
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+ }
+
+ document.getElementById("progressBar").style.width="100%";
+
+ scanCount++;
+
+ document.getElementById("scanResult").innerHTML=
+ "<p><strong>"+files.length+"</strong> files reviewed</p>"+
+ "<p>Accepted file types: "+accepted+"</p>"+
+ "<p>Files requiring review: "+flagged+"</p>"+
+ "<p>This check does not establish whether files contain malware.</p>";
+
+ document.getElementById("scannerStatus").textContent=
+ "Review completed.";
+
+ document.getElementById("rescanButton").classList.remove("hidden");
+
+ await logData({
+  action:"scan",
+  selectedCount:files.length,
+  acceptedCount:accepted,
+  flaggedCount:flagged,
+  scanStatus:"basic_local_file_type_review",
+  videoId:currentVideo
+ });
+}
+
+async function continueVideo(){
+ hide("scannerGate");
+ document.getElementById("videoTitle").textContent=
+ "Video Preview: "+currentVideo;
+ show("playerGate");
+
+ await logData({
+  action:"video",
+  videoId:currentVideo
+ });
+}
+
+function closePlayer(){
+ hide("playerGate");
 }
 </script>
-
 </body>
 </html>
